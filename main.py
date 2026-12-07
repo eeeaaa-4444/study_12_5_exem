@@ -8,7 +8,7 @@ from sqlalchemy import desc
 from sqlalchemy.orm import DeclarativeBase, Session
 from sympy.codegen.ast import Raise
 
-from api_key.api import DeepSeek_api
+from api.api import DeepSeek_api
 from db.database import engine, Base, get_db
 from db.models import LLMPredict
 from model.model_predictor import csv_path, DeepSeekPredictor
@@ -25,7 +25,7 @@ async def lifespan(app:FastAPI):
     if not CSV_PATH.exists():
         raise FileNotFoundError(f'not found file,please check {CSV_PATH}')
 
-    api_key, _ = DeepSeek_api()
+    _,api_key = DeepSeek_api()
     llm_service['predictor'] = DeepSeekPredictor(
         csv_path=str(CSV_PATH),
         api_key=api_key,

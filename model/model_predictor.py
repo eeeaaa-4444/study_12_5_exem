@@ -3,7 +3,7 @@ from openai import OpenAI
 from sklearn.model_selection import train_test_split
 import json
 import os
-from api_key.api import DeepSeek_api
+from api.api import DeepSeek_api
 
 label = {0: '低端机-1500', 1: '中低端机-2500', 2: '中⾼端机-3500', 3: '⾼端机-4500'}
 csv_path = './data/手机价格预测.csv'
